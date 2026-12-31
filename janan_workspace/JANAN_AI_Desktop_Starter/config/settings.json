@@ -1,0 +1,18 @@
+{
+  "assistant_name": "JANAN AI",
+  "default_persona": "JANAN",
+  "voices": {
+    "JANAN": "am_michael",
+    "JANA": "af_nicole"
+  },
+  "language_mode": "auto",
+  "wake_word": "JANAN",
+  "require_confirm_delete": true,
+  "require_confirm_power": true,
+  "allowlisted_apps": [
+    "code",
+    "chrome",
+    "explorer",
+    "notepad"
+  ]
+}

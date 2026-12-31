@@ -95,6 +95,234 @@ async function startServer() {
     res.json(loadStore());
   });
 
+  const getSafeAppUrl = (req: express.Request): string => {
+    const rawHost = `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+    const candidate = String(process.env.APP_URL || rawHost).trim();
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.origin;
+      }
+    } catch {
+      // fall through to safe default
+    }
+    return 'http://localhost:3000';
+  };
+
+  const escapeXml = (str: string): string =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const escapeHtml = (str: string): string =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const loadAppIconBase64 = (): string | null => {
+    const candidates = [
+      path.resolve(process.cwd(), 'public', 'apple-touch-icon.png'),
+      path.resolve(process.cwd(), 'dist', 'apple-touch-icon.png'),
+    ];
+    for (const filePath of candidates) {
+      if (fs.existsSync(filePath)) {
+        return fs.readFileSync(filePath).toString('base64');
+      }
+    }
+    return null;
+  };
+
+  // Direct Windows desktop app-window launcher (.bat) download
+  app.get('/api/download/windows-launcher', (req, res) => {
+    // Strip any batch metacharacters defensively
+    const safeUrl = getSafeAppUrl(req).replace(/["&|<>^%]/g, '');
+    const bat = [
+      '@echo off',
+      'title JANAN AI Launcher',
+      'echo Starting JANAN AI in standalone app mode...',
+      `where msedge >nul 2>nul && (start "" msedge --app="${safeUrl}" & exit /b 0)`,
+      `where chrome >nul 2>nul && (start "" chrome --app="${safeUrl}" & exit /b 0)`,
+      `start "" "${safeUrl}"`,
+    ].join('\r\n');
+    res.setHeader('Content-Type', 'application/octet-stream');
+    res.setHeader('Content-Disposition', 'attachment; filename="JANAN_AI_Desktop.bat"');
+    res.send(bat);
+  });
+
+  // Direct Phase 1 Python desktop starter (.py) download
+  app.get('/api/download/python-starter', (_req, res) => {
+    try {
+      const file = readWorkspaceFile('JANAN_AI_Desktop_Starter/main.py');
+      res.setHeader('Content-Type', 'text/x-python; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="JANAN_AI_Phase1.py"');
+      res.send(file.content);
+    } catch {
+      res.status(404).json({ error: 'Starter file not found in workspace.' });
+    }
+  });
+
+  // Direct iOS / iPadOS Home Screen Web Clip profile (.mobileconfig) download
+  app.get('/api/download/ios-profile', (req, res) => {
+    const safeUrl = escapeXml(getSafeAppUrl(req));
+    const iconB64 = loadAppIconBase64();
+    const wrappedIcon = iconB64
+      ? iconB64.match(/.{1,76}/g)?.map((line) => `        ${line}`).join('\n') || ''
+      : '';
+    const iconBlock = wrappedIcon
+      ? `\n      <key>Icon</key>\n      <data>\n${wrappedIcon}\n      </data>`
+      : '';
+    const mobileConfig = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key>
+      <true/>${iconBlock}
+      <key>IsRemovable</key>
+      <true/>
+      <key>Label</key>
+      <string>JANAN AI</string>
+      <key>PayloadDescription</key>
+      <string>Adds JANAN AI as a full-screen Home Screen app on iPhone and iPad.</string>
+      <key>PayloadDisplayName</key>
+      <string>JANAN AI Web Clip</string>
+      <key>PayloadIdentifier</key>
+      <string>com.jananai.webclip.app</string>
+      <key>PayloadType</key>
+      <string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key>
+      <string>4F3A9C12-7E84-4B21-9D05-8A1C2E3F4B56</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>Precomposed</key>
+      <true/>
+      <key>URL</key>
+      <string>${safeUrl}</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>Installs the JANAN AI personal voice assistant shortcut on your Home Screen.</string>
+  <key>PayloadDisplayName</key>
+  <string>JANAN AI</string>
+  <key>PayloadIdentifier</key>
+  <string>com.jananai.webclip.profile</string>
+  <key>PayloadOrganization</key>
+  <string>JANAN AI</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>9B2D6E41-3C17-4A89-B512-1E4F7A9C3D80</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>
+`;
+    res.setHeader('Content-Type', 'application/x-apple-aspen-config');
+    res.setHeader('Content-Disposition', 'attachment; filename="JANAN_AI_iPhone.mobileconfig"');
+    res.send(mobileConfig);
+  });
+
+  // Direct Android / Mobile launcher shortcut (.html) download
+  app.get('/api/download/android-launcher', (req, res) => {
+    const safeUrl = getSafeAppUrl(req);
+    const htmlUrl = escapeHtml(safeUrl);
+    const iconB64 = loadAppIconBase64();
+    const iconTag = iconB64
+      ? `<img src="data:image/png;base64,${iconB64}" alt="JANAN AI" style="width:76px;height:76px;border-radius:18px;margin-bottom:18px;box-shadow:0 0 32px rgba(6,182,212,.35);" />`
+      : '';
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#040812" />
+  <title>Launch JANAN AI</title>
+</head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#040812;color:#e8f0fe;font-family:system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box;">
+  <main style="width:100%;max-width:360px;background:#081226;border:1px solid rgba(34,211,238,.3);border-radius:20px;padding:28px;text-align:center;">
+    ${iconTag}
+    <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;">JANAN AI</h1>
+    <p style="margin:0 0 22px;font-size:13px;line-height:1.5;color:#94a3b8;">Tap below to open JANAN AI in Chrome. Then tap menu (&#8942;) &rarr; <strong style="color:#e2e8f0;">Install app</strong> to place it on your Home Screen.</p>
+    <a href="${htmlUrl}" style="display:block;width:100%;padding:14px 18px;box-sizing:border-box;border-radius:12px;background:#0891b2;color:#fff;text-decoration:none;font-size:15px;font-weight:600;">Launch JANAN AI</a>
+    <p style="margin:14px 0 0;font-size:11px;color:#64748b;word-break:break-all;">${htmlUrl}</p>
+  </main>
+</body>
+</html>
+`;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="JANAN_AI_Android.html"');
+    res.send(html);
+  });
+
+  // Honest, ready-to-use Android APK build instructions + Capacitor config
+  app.get('/api/download/android-apk-guide', (req, res) => {
+    const rawUrl = getSafeAppUrl(req);
+    const isDevPreview = rawUrl.includes('ais-dev-');
+    const targetUrl = isDevPreview ? 'https://YOUR-PUBLISHED-APP-URL' : rawUrl;
+    const guide = [
+      'JANAN AI — REAL ANDROID APK BUILD GUIDE',
+      '=======================================',
+      '',
+      'IMPORTANT: Why did your phone show "Action required / blocking a required security cookie"?',
+      'The private development preview link (ais-dev-...) requires a Google AI Studio login cookie.',
+      'Phones (especially iOS Safari & Android standalone mode) block that cookie.',
+      '',
+      'STEP 1 — GET A PUBLIC URL (FIXES THE COOKIE ERROR)',
+      '1. In Google AI Studio, click "Publish" in the top toolbar.',
+      '2. Copy your live published https:// URL.',
+      '   (If you use a link containing "ais-dev-", replace it with your published URL.)',
+      '',
+      'STEP 2A — EASIEST: GENERATE A SIGNED ANDROID .APK (NO CODING, ~1 MINUTE)',
+      '1. Open https://www.pwabuilder.com in any browser.',
+      `2. Paste your published URL: ${targetUrl}`,
+      '3. Click "Start" -> wait for the PWA score -> click "Package for stores".',
+      '4. Choose "Android" -> click "Generate Package" -> download the signed .apk/.aab.',
+      '5. Copy the .apk to your Android phone and tap to install.',
+      '',
+      'STEP 2B — BUILD LOCALLY WITH CAPACITOR (ANDROID STUDIO)',
+      '1. Export/clone this project to your computer (or sync to GitHub).',
+      '2. Run these commands inside the project folder:',
+      '   npm install @capacitor/core @capacitor/cli @capacitor/android',
+      '   npx cap init "JANAN AI" "com.jananai.assistant" --web-dir dist',
+      '   npm run build',
+      '   npx cap add android',
+      '   npx cap open android',
+      '3. In Android Studio: Build -> Build Bundle(s) / APK(s) -> Build APK(s).',
+      '',
+      'READY-TO-USE capacitor.config.json (for server-backed APK):',
+      JSON.stringify(
+        {
+          appId: 'com.jananai.assistant',
+          appName: 'JANAN AI',
+          webDir: 'dist',
+          server: {
+            url: targetUrl,
+            cleartext: false,
+          },
+          android: {
+            allowMixedContent: false,
+          },
+        },
+        null,
+        2
+      ),
+      '',
+    ].join('\n');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="JANAN_AI_Android_APK_Guide.txt"');
+    res.send(guide);
+  });
+
   // Settings
   app.put('/api/settings', (req, res) => {
     const store = loadStore();

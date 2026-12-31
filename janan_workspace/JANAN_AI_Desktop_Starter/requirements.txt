@@ -1,0 +1,11 @@
+# JANAN AI — Phase 1 Dependencies (Windows 11 / Python 3.13)
+PySide6>=6.8.0
+psutil>=6.1.0
+python-dotenv>=1.0.1
+
+# Upcoming Phase 2-4 packages (install when needed):
+# google-genai
+# faster-whisper
+# kokoro-onnx
+# sounddevice
+# pyautogui

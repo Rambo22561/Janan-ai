@@ -975,20 +975,24 @@ export default function App() {
             {status === 'listening' && (
               <span className="flex items-center gap-2 text-teal-300 font-medium whitespace-nowrap">
                 <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" aria-hidden="true" />
-                Microphone Live
+                <span className="hidden sm:inline">Microphone Live</span>
+                <span className="sm:hidden">Live</span>
               </span>
             )}
-            <span className={`font-mono whitespace-nowrap ${statusColor}`}>{statusText}</span>
+            <span className={`font-mono whitespace-nowrap hidden sm:inline ${statusColor}`}>{statusText}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleEmergencyStop}
-            className="px-3 py-1.5 rounded-lg border border-rose-500/40 hover:bg-rose-500/15 text-rose-300 text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
-          >
-            <OctagonX className="w-3.5 h-3.5" />
-            Stop
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton compact label="Install" />
+            <button
+              type="button"
+              onClick={handleEmergencyStop}
+              className="px-3 py-1.5 rounded-lg border border-rose-500/40 hover:bg-rose-500/15 text-rose-300 text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 min-h-[34px]"
+            >
+              <OctagonX className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Stop</span>
+            </button>
+          </div>
         </header>
 
         {/* Reminder Toast Banner */}

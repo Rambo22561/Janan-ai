@@ -46,9 +46,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <Smartphone className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-white">Install on Phone</h2>
+            <h2 className="text-base font-semibold text-white">Install on Phone &amp; Desktop</h2>
             <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-              Add JANAN AI to your Android or iPhone home screen for full-screen app mode, offline shell caching, and reliable mobile microphone voice commands.
+              Install JANAN AI on Android or iPhone via QR code, one-tap app install, iPhone profile, or Android launcher — plus Windows desktop launcher downloads.
             </p>
           </div>
         </div>

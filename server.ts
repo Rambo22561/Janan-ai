@@ -1030,10 +1030,13 @@ async function startServer() {
       try {
         const transformed = await vite.transformRequest('/@vite/client');
         if (!transformed) return next();
-        const patched = transformed.code.replaceAll(
-          'await wsTransport.connect(handlers);',
-          'return;'
-        );
+        const patched = transformed.code
+          .replaceAll('await wsTransport.connect(handlers);', 'return;')
+          .replaceAll(
+            'ws.send(JSON.stringify(data));',
+            'if (ws && ws.readyState === 1) ws.send(JSON.stringify(data));'
+          );
+        res.set('Cache-Control', 'no-store');
         res.type('application/javascript').send(patched);
       } catch {
         next();

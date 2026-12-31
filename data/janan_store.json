@@ -1,0 +1,290 @@
+{
+  "tasks": [
+    {
+      "id": "task_flutter_01",
+      "title": "Work on Flutter project UI & navigation",
+      "dueDate": "2026-12-30",
+      "dueTime": "09:00",
+      "priority": "high",
+      "recurring": "none",
+      "completed": false,
+      "notes": "Review screen widgets and prepare API service layer in Android Studio.",
+      "createdAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "task_study_02",
+      "title": "Python 3.13 async & PySide6 practice",
+      "dueDate": "2026-12-29",
+      "dueTime": "20:00",
+      "priority": "high",
+      "recurring": "daily",
+      "completed": false,
+      "notes": "Complete Phase 1 main window layout and signal/slot event practice.",
+      "createdAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "task_voice_03",
+      "title": "Test Kokoro ONNX voice samples (am_michael / af_nicole)",
+      "dueDate": "2026-12-30",
+      "dueTime": "15:30",
+      "priority": "medium",
+      "recurring": "none",
+      "completed": false,
+      "notes": "Benchmark CPU inference latency on Intel Core i7-1165G7.",
+      "createdAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "task_backup_04",
+      "title": "Organize Desktop study notes into project folder",
+      "dueDate": "2026-12-29",
+      "dueTime": "22:00",
+      "priority": "low",
+      "recurring": "weekly",
+      "completed": false,
+      "notes": "Keep documents grouped by subject after user approval.",
+      "createdAt": "2026-12-29T18:54:44.255Z"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_01",
+      "category": "preferences",
+      "title": "Bilingual Communication Style",
+      "content": "User prefers natural, step-by-step explanations in simple English and Roman Urdu.",
+      "approved": true,
+      "createdAt": "2026-12-29T18:54:44.255Z",
+      "updatedAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "mem_02",
+      "category": "projects",
+      "title": "JANAN AI Desktop Companion",
+      "content": "Building a modular JARVIS-style personal AI assistant with Python 3.13, PySide6, SQLite, faster-whisper, and Kokoro ONNX.",
+      "approved": true,
+      "createdAt": "2026-12-29T18:54:44.255Z",
+      "updatedAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "mem_03",
+      "category": "apps",
+      "title": "Primary Development Hardware & Tools",
+      "content": "Windows 11 Pro 64-bit, Intel Core i7-1165G7, 16 GB RAM, Iris Xe + NVIDIA MX330. Uses VS Code and Android Studio.",
+      "approved": true,
+      "createdAt": "2026-12-29T18:54:44.255Z",
+      "updatedAt": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "mem_04",
+      "category": "instructions",
+      "title": "Safety & Confirmation Policy",
+      "content": "Always request explicit user confirmation before deleting files, closing important apps, or running system power actions.",
+      "approved": true,
+      "createdAt": "2026-12-29T18:54:44.255Z",
+      "updatedAt": "2026-12-29T18:54:44.255Z"
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_study",
+      "name": "Study Mode",
+      "trigger": "Voice phrase: \"Study Mode\"",
+      "condition": "Manual or voice trigger",
+      "action": "Open VS Code, focus study folder in workspace, mute distractions",
+      "schedule": "On Demand",
+      "enabled": true,
+      "requiresConfirmation": false,
+      "lastRun": null,
+      "runCount": 0,
+      "commandScript": "code \"$HOME\\Documents\\JANAN_Study\""
+    },
+    {
+      "id": "auto_morning",
+      "name": "Morning Task Briefing",
+      "trigger": "Scheduled time: 08:00 AM",
+      "condition": "When assistant is online",
+      "action": "Summarize high-priority tasks for today and read aloud with active persona",
+      "schedule": "Daily · 08:00",
+      "enabled": true,
+      "requiresConfirmation": false,
+      "lastRun": null,
+      "runCount": 0
+    },
+    {
+      "id": "auto_battery",
+      "name": "Low Battery Guard",
+      "trigger": "Battery level below 20%",
+      "condition": "Not plugged into AC charger",
+      "action": "Send smart notification and suggest saving open work",
+      "schedule": "Continuous check",
+      "enabled": true,
+      "requiresConfirmation": false,
+      "lastRun": null,
+      "runCount": 0
+    },
+    {
+      "id": "auto_night",
+      "name": "Good Night Routine",
+      "trigger": "Voice phrase: \"Good Night\"",
+      "condition": "Requires explicit confirmation",
+      "action": "List active tasks for tomorrow and request confirmation to close selected apps",
+      "schedule": "On Demand",
+      "enabled": true,
+      "requiresConfirmation": true,
+      "lastRun": null,
+      "runCount": 0
+    },
+    {
+      "id": "auto_organize",
+      "name": "Workspace File Organizer",
+      "trigger": "Manual approval trigger",
+      "condition": "Sandboxed workspace folder only",
+      "action": "Sort ungrouped files into Notes, Scripts, and Config folders after review",
+      "schedule": "Weekly · Sunday 21:00",
+      "enabled": false,
+      "requiresConfirmation": true,
+      "lastRun": null,
+      "runCount": 0
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_f6223835",
+      "category": "chat",
+      "action": "JANAN replied",
+      "detail": "What tasks do I have today? · 1 action(s)",
+      "status": "success",
+      "timestamp": "2026-12-29T19:04:49.833Z"
+    },
+    {
+      "id": "act_81293f48",
+      "category": "chat",
+      "action": "JANAN replied",
+      "detail": "Hello JANAN",
+      "status": "success",
+      "timestamp": "2026-12-29T19:04:45.376Z"
+    },
+    {
+      "id": "act_42ecfc49",
+      "category": "chat",
+      "action": "JANAN replied",
+      "detail": "Hello JANAN",
+      "status": "success",
+      "timestamp": "2026-12-29T19:01:26.940Z"
+    },
+    {
+      "id": "act_b530d612",
+      "category": "chat",
+      "action": "JANAN replied",
+      "detail": "Hello JANAN",
+      "status": "success",
+      "timestamp": "2026-12-29T18:59:53.835Z"
+    },
+    {
+      "id": "act_82cad859",
+      "category": "system",
+      "action": "Assistant initialized",
+      "detail": "JANAN AI local workspace, memory guard, and Gemini engine ready.",
+      "status": "success",
+      "timestamp": "2026-12-29T18:54:44.255Z"
+    },
+    {
+      "id": "act_c748e392",
+      "category": "security",
+      "action": "Permission guardrails active",
+      "detail": "Confirmation required for file deletion, app closing, and power actions.",
+      "status": "success",
+      "timestamp": "2026-12-29T18:54:44.255Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv_1798570579062",
+      "title": "New conversation",
+      "messages": [
+        {
+          "id": "msg_1798570579062_init",
+          "role": "assistant",
+          "persona": "JANAN",
+          "timestamp": "2026-12-29T18:56:19.062Z",
+          "content": "Hello! I'm **JANAN AI**. What would you like to build, organize, or research today?"
+        }
+      ],
+      "updatedAt": "2026-12-29T18:56:20.153Z"
+    },
+    {
+      "id": "conv_welcome",
+      "title": "Getting started with JANAN AI",
+      "updatedAt": "2026-12-29T18:54:44.255Z",
+      "messages": [
+        {
+          "id": "msg_welcome",
+          "role": "assistant",
+          "persona": "JANAN",
+          "timestamp": "2026-12-29T18:54:44.255Z",
+          "content": "Assalam-o-Alaikum! I am **JANAN AI**, your personal assistant. Aap mujh se English ya Roman Urdu mein baat kar sakte hain — tasks schedule karein, memory save karein, web research karein, ya apna workspace manage karein.\n\nTry saying:\n- *\"Remind me tomorrow at 10 AM to test PySide6 widgets\"*\n- *\"Mere liye Study Mode start karo\"*\n- *\"What tasks do I have today?\"*\n- *\"Search latest Python 3.13 features\"*"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "persona": "JANAN",
+    "language": "auto",
+    "wakeWord": "JANAN",
+    "wakeWordEnabled": false,
+    "voiceEnabled": true,
+    "autoSpeakReplies": false,
+    "ttsVoiceMale": "Charon",
+    "ttsVoiceFemale": "Kore",
+    "onlineMode": true,
+    "reminderSound": "chime",
+    "volume": 72,
+    "brightness": 80,
+    "allowlistApps": [
+      "Visual Studio Code",
+      "Android Studio",
+      "Google Chrome",
+      "Windows Terminal",
+      "File Explorer",
+      "Notepad",
+      "Calculator"
+    ],
+    "requireConfirmDelete": true,
+    "requireConfirmPower": true,
+    "requireConfirmExternal": true,
+    "privacyStrict": true
+  },
+  "activeApps": [
+    {
+      "name": "Visual Studio Code",
+      "category": "Development",
+      "memoryMb": 640,
+      "cpuPercent": 4.2,
+      "status": "Running",
+      "allowlisted": true
+    },
+    {
+      "name": "Google Chrome",
+      "category": "Browser",
+      "memoryMb": 1120,
+      "cpuPercent": 7.8,
+      "status": "Running",
+      "allowlisted": true
+    },
+    {
+      "name": "Android Studio",
+      "category": "Development",
+      "memoryMb": 1840,
+      "cpuPercent": 9.4,
+      "status": "Background",
+      "allowlisted": true
+    },
+    {
+      "name": "Windows Terminal",
+      "category": "System",
+      "memoryMb": 145,
+      "cpuPercent": 0.6,
+      "status": "Running",
+      "allowlisted": true
+    }
+  ]
+}

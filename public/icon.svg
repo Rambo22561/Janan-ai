@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="JANAN AI">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0d2240" />
+      <stop offset="100%" stop-color="#040812" />
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e0f9ff" />
+      <stop offset="45%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.2" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)" />
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="3" />
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#22d3ee" stroke-width="7" stroke-dasharray="105 42 52 42" stroke-linecap="round" />
+  <circle cx="128" cy="128" r="54" fill="none" stroke="#3b82f6" stroke-opacity="0.75" stroke-width="4" stroke-dasharray="48 24" />
+  <circle cx="128" cy="128" r="36" fill="url(#core)" />
+</svg>

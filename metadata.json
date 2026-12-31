@@ -1,0 +1,6 @@
+{
+  "name": "JANAN AI",
+  "description": "Futuristic JARVIS-inspired personal AI assistant supporting English and Roman Urdu voice conversations, Gemini tool calling, task reminders, personal memory, web intelligence, smart automation, and safe workspace control.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
